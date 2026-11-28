@@ -1,0 +1,78 @@
+import 'package:counter_app/screens/setting_screens.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        leading: Icon(Icons.menu, color: Colors.white),
+        title: Text(
+          "ToDo",
+          style: TextStyle(
+            fontSize: 16,
+            color: Colors.white,
+            fontWeight: .bold,
+          ),
+        ),
+        centerTitle: true,
+        actions: [
+          Icon(Icons.circle_notifications, color: Colors.white),
+          SizedBox(width: 12),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => SettingScreens()),
+              );
+            },
+            icon: Icon(Icons.settings, color: Colors.white),
+          ),
+          SizedBox(width: 12),
+        ],
+      ),
+      body: Column(
+        children: [
+          //Start Work Here
+        ],
+      ),
+    );
+  }
+}
+
+
+//Setting Screen
+class SettingScreens extends StatelessWidget {
+  const SettingScreens({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: Text("Settings", style: TextStyle(color: Colors.white)),
+      ),
+      body: Column(
+        children: [
+          //Start Work Here
+        ],
+      ),
+    );
+  }
+}
