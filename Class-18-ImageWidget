@@ -1,1 +1,35 @@
+//Step 1 Download and add images in assets folder
+//Step 2 Add assets in pubspec.yaml
 
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(
+          child: Container(
+            height: 200,
+            width: 200,
+
+            clipBehavior: Clip.hardEdge,
+            decoration: BoxDecoration(
+              borderRadius: .circular(30),
+              color: Colors.white,
+            ),
+
+            child: Image.asset("assets/images/coffee_image.jpg", fit: BoxFit.cover),
+          ),
+        ),
+      ),
+    );
+  }
+}
