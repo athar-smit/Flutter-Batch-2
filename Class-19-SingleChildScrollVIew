@@ -1,0 +1,83 @@
+//Main File
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: Text(
+          "My App",
+          style: TextStyle(color: Colors.white, fontWeight: .bold),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(22.0),
+        child: SingleChildScrollView(
+          child: Column(
+            // spacing: 12,
+            children: [
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black,
+              ),
+              SizedBox(height: 12),
+              Container(height: 200, width: double.infinity, color: Colors.red),
+              SizedBox(height: 12),
+
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.amber,
+              ),
+              SizedBox(height: 12),
+
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.blue,
+              ),
+              SizedBox(height: 12),
+
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black,
+              ),
+              SizedBox(height: 12),
+
+              Container(height: 200, width: double.infinity, color: Colors.red),
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.amber,
+              ),
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.blue,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
