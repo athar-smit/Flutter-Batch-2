@@ -1,0 +1,100 @@
+//Main File
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int counter = 5;
+  double height = 300;
+  double width = 300;
+  Color color = Colors.blue;
+  BoxShape shape = BoxShape.rectangle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(backgroundColor: Colors.blue, title: Text("Counter App")),
+      body: Column(
+        mainAxisAlignment: .center,
+        children: [
+          Row(),
+          InkWell(
+            onTap: () {
+              if (shape == BoxShape.circle) {
+                shape = BoxShape.rectangle;
+                color = Colors.blue;
+                height = 300;
+                width = 300;
+              } else {
+                shape = BoxShape.circle;
+                color = Colors.green;
+                height = 400;
+                width = 400;
+              }
+
+              setState(() {});
+            },
+            child: AnimatedContainer(
+              duration: Duration(milliseconds: 300),
+              height: height,
+              width: width,
+              decoration: BoxDecoration(shape: shape, color: color),
+            ),
+          ),
+
+          // Row(
+          //   mainAxisAlignment: .center,
+          //   children: [
+          //     Text(
+          //       "Counter #${counter}",
+          //       style: TextStyle(
+          //         fontSize: 30,
+          //         fontWeight: .bold,
+          //         color: Colors.black,
+          //       ),
+          //     ),
+          //   ],
+          // ),
+          // Row(
+          //   spacing: 4,
+          //   mainAxisAlignment: .center,
+          //   children: [
+          //     FloatingActionButton(
+          //       onPressed: () {
+          //         counter = counter - 1;
+          //         setState(() {});
+          //       },
+          //       child: Icon(Icons.remove),
+          //     ),
+          //     FloatingActionButton(
+          //       onPressed: () {
+          //         counter = counter + 1;
+          //         setState(() {});
+          //       },
+          //       child: Icon(Icons.add),
+          //     ),
+          //   ],
+          // ),
+        ],
+      ),
+    );
+  }
+}
