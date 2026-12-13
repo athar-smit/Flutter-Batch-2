@@ -1,0 +1,97 @@
+//Main File
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List taskList = [];
+  TextEditingController textController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(backgroundColor: Colors.blue, title: Text("Todo App")),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [//Start Works Here
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: textController,
+                    decoration: InputDecoration(
+                      hintText: "Enter your todo",
+                      border: OutlineInputBorder(
+                        borderRadius: .circular(12),
+                        borderSide: BorderSide(width: 2),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8),
+                FloatingActionButton(
+                  onPressed: () {
+                    taskList.add(textController.text);
+                    textController.clear();
+                    setState(() {});
+                  },
+                  child: Icon(Icons.add),
+                ),
+              ],
+            ),
+            SizedBox(height: 20),
+            Expanded(
+              child: ListView.builder(
+                itemCount: taskList.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    padding: .all(12),
+                    margin: .only(bottom: 12),
+                    decoration: BoxDecoration(
+                      borderRadius: .circular(24),
+                      color: Colors.white,
+                      boxShadow: [
+                        BoxShadow(
+                          blurRadius: 5,
+                          spreadRadius: 5,
+                          color: Colors.black.withAlpha(20),
+                        ), 
+                      ],
+                    ),
+                    child: Text(
+                      taskList[index],
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 24,
+                        fontWeight: .bold,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
