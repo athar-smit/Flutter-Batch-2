@@ -1,0 +1,97 @@
+//Main File
+import 'package:flutter/material.dart';
+import 'package:clay_containers/clay_containers.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  Color baseColor = Color(0xFFF2F2F2);
+  Color pickerColor = Color(0xFFF2F2F2);
+
+  void changeColor(Color color) {
+    setState(() => pickerColor = color);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: baseColor,
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // raise the [showDialog] widget
+
+          showDialog(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                title: const Text('Pick a color!'),
+                content: SingleChildScrollView(
+                  child: ColorPicker(
+                    pickerColor: pickerColor,
+                    onColorChanged: changeColor,
+                  ),
+                ),
+                actions: <Widget>[
+                  ElevatedButton(
+                    child: const Text('Got it'),
+                    onPressed: () {
+                      setState(() => baseColor = pickerColor);
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              );
+            },
+          );
+        },
+        child: Container(
+          height: 24,
+          width: 24,
+          decoration: BoxDecoration(
+            color: baseColor,
+            shape: BoxShape.circle,
+            border: .all(color: Colors.white, width: 5),
+          ),
+        ),
+      ),
+      body: Column(
+        mainAxisAlignment: .center,
+        children: [
+          Row(children: []),
+          ClayContainer(
+            color: baseColor,
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: ClayText(
+                "Seize the Clay!",
+                emboss: true,
+                size: 40,
+                color: baseColor,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
